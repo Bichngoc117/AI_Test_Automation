@@ -1,6 +1,6 @@
 # AI Test Automation — Playwright + TypeScript
 
-Automation framework kiểm thử chức năng **Login** của CRM AnhTester
+Automation framework kiểm thử chức năng **Login** của CRM AnhTester va
 (<https://crm.anhtester.com/admin/authentication>), xây dựng theo mô hình
 **Page Object Model** với Playwright Test + TypeScript.
 
@@ -35,15 +35,15 @@ cp .env.example .env                          # rồi sửa thông tin nếu c�
 
 ## Cấu hình `.env`
 
-| Biến | Mặc định | Ý nghĩa |
-|---|---|---|
-| `BASE_URL` | `https://crm.anhtester.com` | URL gốc của ứng dụng |
-| `ADMIN_USERNAME` | `admin@example.com` | Tài khoản đăng nhập |
-| `ADMIN_PASSWORD` | `123456` | Mật khẩu |
-| `HEADLESS` | `true` | Chạy ẩn browser hay không |
-| `SLOW_MO` | `0` | Delay (ms) giữa các thao tác, hữu ích khi debug |
-| `DEFAULT_TIMEOUT` | `30000` | Timeout cho action & navigation |
-| `RETRIES` / `WORKERS` | `1` / `2` | Số lần retry và số worker chạy song song |
+| Biến                  | Mặc định                    | Ý nghĩa                                         |
+| --------------------- | --------------------------- | ----------------------------------------------- |
+| `BASE_URL`            | `https://crm.anhtester.com` | URL gốc của ứng dụng                            |
+| `ADMIN_USERNAME`      | `admin@example.com`         | Tài khoản đăng nhập                             |
+| `ADMIN_PASSWORD`      | `123456`                    | Mật khẩu                                        |
+| `HEADLESS`            | `true`                      | Chạy ẩn browser hay không                       |
+| `SLOW_MO`             | `0`                         | Delay (ms) giữa các thao tác, hữu ích khi debug |
+| `DEFAULT_TIMEOUT`     | `30000`                     | Timeout cho action & navigation                 |
+| `RETRIES` / `WORKERS` | `1` / `2`                   | Số lần retry và số worker chạy song song        |
 
 `.env` đã được đưa vào `.gitignore` — không commit thông tin đăng nhập thật.
 
@@ -63,17 +63,17 @@ npx playwright test --grep @smoke   # chỉ chạy test gắn tag @smoke
 
 ## Danh sách test case (16 case)
 
-| # | Test case | Loại |
-|---|---|---|
-| 1 | Form login hiển thị đủ email / password / remember / nút Login | `@smoke` |
-| 2 | Đăng nhập thành công với tài khoản admin hợp lệ | `@smoke` |
-| 3 | Đăng nhập có tick "Remember me", session giữ sau khi reload | Positive |
-| 4–6 | Từ chối đăng nhập: sai email, sai password, sai cả hai → hiện `Invalid email or password` | Negative |
-| 7–9 | Bỏ trống email / password / cả hai → không đăng nhập được | Negative |
+| #     | Test case                                                                                                 | Loại       |
+| ----- | --------------------------------------------------------------------------------------------------------- | ---------- |
+| 1     | Form login hiển thị đủ email / password / remember / nút Login                                            | `@smoke`   |
+| 2     | Đăng nhập thành công với tài khoản admin hợp lệ                                                           | `@smoke`   |
+| 3     | Đăng nhập có tick "Remember me", session giữ sau khi reload                                               | Positive   |
+| 4–6   | Từ chối đăng nhập: sai email, sai password, sai cả hai → hiện `Invalid email or password`                 | Negative   |
+| 7–9   | Bỏ trống email / password / cả hai → không đăng nhập được                                                 | Negative   |
 | 10–13 | Email sai định dạng (`admin`, `admin@`, `@example.com`, `admin example.com`) bị chặn bởi HTML5 validation | Validation |
-| 14 | Trường password luôn ở dạng `type="password"` | Security |
-| 15 | Truy cập `/admin` khi chưa login → redirect về trang authentication | Security |
-| 16 | Logout xong thì không vào lại được dashboard | Session |
+| 14    | Trường password luôn ở dạng `type="password"`                                                             | Security   |
+| 15    | Truy cập `/admin` khi chưa login → redirect về trang authentication                                       | Security   |
+| 16    | Logout xong thì không vào lại được dashboard                                                              | Session    |
 
 Kết quả chạy thực tế trên Chromium: **16/16 passed** (~20s).
 
